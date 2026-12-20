@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
     <title>Admin — Student AI Guide</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
@@ -36,6 +37,7 @@
         </div>
       </section>
       <div class="container admin-layout">
+        <!-- Suggestions section -->
         <section class="admin-block">
           <div class="admin-heading">
             <h2>Student suggestions</h2>
@@ -45,6 +47,7 @@
           <ul class="admin-list" id="suggestions"></ul>
         </section>
 
+        <!-- Tools section: add and manage catalogue entries -->
         <section class="admin-block">
           <h2>Add a tool</h2>
           <form id="add-tool" method="post" action="/api/tools">

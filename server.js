@@ -1,10 +1,13 @@
 require("dotenv").config({ quiet: true });
 const express = require("express");
+const path = require("node:path");
 const toolsRouter = require("./routes/tools");
 const suggestionsRouter = require("./routes/suggestions");
 const app = express();
+const htmlDirectory = path.join(__dirname, "public", "html");
 
 app.use(express.json());
+app.use(express.static(htmlDirectory));
 app.use(express.static("public"));
 app.use("/api", (req, res, next) => {
   res.set("Cache-Control", "no-store");
