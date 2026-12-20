@@ -35,6 +35,8 @@ This classroom demo runs on the local computer and has no admin login. Use ficti
 
 ## API
 
+`server.js` starts Express and handles shared errors. `routes/tools.js` defines the three catalogue routes, `routes/suggestions.js` defines the two suggestion routes, and `routes/validation.js` holds their shared validation functions.
+
 | Method | Route | Action | HTTP response |
 | --- | --- | --- | --- |
 | GET | `/api/tools` | List tools in ID order | 200, array |
