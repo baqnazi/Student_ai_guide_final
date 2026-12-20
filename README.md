@@ -31,7 +31,7 @@ The catalogue now counts tools from the database. Adobe Firefly is in the design
 
 If port 3000 is already in use, stop the other local server or use `PORT=3001 npm start` on macOS/Linux (`$env:PORT=3001; npm start` in PowerShell) and open the matching port.
 
-This classroom demo runs on the local computer and has no admin login. Use fictional contact details. Keep `.env` and `node_modules/` out of Git. The original static GitHub Pages version cannot run the Express API.
+This classroom demo runs on the local computer and has no admin login. Use fictional contact details. Keep `.env` and `node_modules/` out of Git. The final website is served from `public/` by Express. The earlier static website is preserved in the `pages-static` branch for GitHub Pages.
 
 ## API
 
@@ -57,5 +57,3 @@ A suggestion can describe a tool that is missing from the catalogue. The admin r
 ## Test the project
 
 Open AI Tools and search for a tool. On Contact, try an invalid email, correct the error and submit the form. Click **Refresh** in Admin. Add the proposed tool, then reload AI Tools. Stop the server and run `npm start` again. Check that the submission and new card are still there. Delete the new card in Admin and verify the count returns to 12.
-
-[Practice and setup guide (Russian)](docs/practice-ru.md)
