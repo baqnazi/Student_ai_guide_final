@@ -1,43 +1,61 @@
 # Student AI Guide
 
-Fundamentals of Web Technologies — Midterm 1 & Midterm 2
+Student AI Guide helps students choose a tool for a specific task, such as checking a draft or finding sources. The first version used HTML and CSS. Midterm 2 added a mobile menu, saved theme, search, sorting and form validation. In this local version, Express reads the catalogue from PostgreSQL and saves suggestions for an administrator to review. The 12 original tools, their logos and the home page photo are included.
 
-## About the project
+## Team
 
-Student AI Guide is a website that helps students find AI tools for studying, writing, making presentations and coding. The idea is to show how AI can support learning without replacing students' own work.
+| Team member | Midterm 2 work | Final defense responsibilities |
+| --- | --- | --- |
+| Baikadam Baidarkhan | Mobile menu and saved theme | Express setup, PostgreSQL connection, schema and seed |
+| Bakytbek Nazerke | Cards, search and sorting | Tool routes, catalogue and add/delete controls |
+| Anuarbekov Iliyas | Form checks and counter | Suggestion routes, saving the form and reviewing submissions |
 
-For Midterm 1, we built a three-page website using HTML and CSS. For Midterm 2, we kept the same design and added JavaScript to make the website interactive.
+The Midterm 2 contributions above are confirmed. The final project is uploaded as one integrated version by the repository maintainer. The final responsibilities identify the code areas each team member prepares to explain during the defense.
 
-## Website pages
+## Fixes
 
-### Home (`index.html`)
+| Feedback | What changed | Files |
+| --- | --- | --- |
+| No mistakes in the Midterm feedback | — | — |
 
-Introduces the project, explains how to use AI responsibly and presents results from the 2024 student survey by the Digital Education Council. The navigation menu now opens and closes on mobile, and users can switch between light and dark mode. The selected theme is saved in `localStorage` and applied on all pages.
+The catalogue now counts tools from the database. Adobe Firefly is in the design section. The demo images load locally.
 
-### AI Tools (`analytics.html`)
+## Run on a new computer
 
-Contains 12 AI tools in four categories: AI chat tools, study and search, writing and presentations, and coding. Each card has a short description and a link to the official website.
+1. Install Node.js 20 or later with npm, PostgreSQL and pgAdmin. Start PostgreSQL. In VS Code, open the folder containing this README and `package.json`.
+2. In pgAdmin, connect to your PostgreSQL server. Right-click **Databases → Create → Database** and name it `student_ai_guide`. Use a fresh database for the first run.
+3. Open **Query Tool** for that database. Open `database/schema.sql` and run the whole file with F5. Open `database/seed.sql` in the same database and run it with F5. On a fresh setup, `SELECT COUNT(*) FROM tools` should return 12. Do this once, since running the seed again can restore deleted catalogue entries.
+4. Copy `.env.example` to `.env` next to `package.json`. In Windows PowerShell run `Copy-Item .env.example .env`. On macOS or Linux run `cp .env.example .env`. Edit the copy with your local database settings. Keep the file name exactly `.env`. If your password contains a # or spaces, enclose it in double quotes.
+5. In the project terminal run `npm ci` once to install the packages. Run `npm start` whenever you want to start the site. Keep the terminal open. Stop the server with Ctrl+C.
+6. Open [Student AI Guide](http://localhost:3000/) and [Admin](http://localhost:3000/admin.html) in separate tabs. The public menu only links to Home, AI Tools and Contact. The Express server serves both the website and its API.
 
-In Midterm 1, the cards were written directly in HTML. Now the data is loaded from `data/items.json` using `fetch()` and `async/await`, and the cards are created with JavaScript. Users can search for tools and sort them by name (A–Z or Z–A) within each category. The page also shows a message when no tools match the search or when loading fails.
+If port 3000 is already in use, stop the other local server or use `PORT=3001 npm start` on macOS/Linux (`$env:PORT=3001; npm start` in PowerShell) and open the matching port.
 
-### Contact (`contact.html`)
+This classroom demo runs on the local computer and has no admin login. Use fictional contact details. Keep `.env` and `node_modules/` out of Git. The original static GitHub Pages version cannot run the Express API.
 
-Allows students to suggest new AI tools. We replaced the original single text box with a form containing seven fields: full name, phone number, email, AI tool name, website, category and a short description.
+## API
 
-JavaScript checks the required fields, phone number, email and website format. Errors appear below the corresponding fields. The description has a live character counter and a limit of 300 characters. If the form is valid, a confirmation message appears and the fields are cleared without reloading the page. The form is a demo and does not send or store personal data.
-
-## Midterm 2 features
-
-| Team member | Features | Page | JavaScript file |
+| Method | Route | Action | HTTP response |
 | --- | --- | --- | --- |
-| Baikadam Baidarkhan | R1: Burger menu; R2: Dark/light theme | All pages | `js/common.js` |
-| Bakytbek Nazerke | R3: Dynamic cards and search; Extra: Sort by name | AI Tools | `js/analytics.js` |
-| Anuarbekov Iliyas | R4: Form validation; Extra: Character counter | Contact | `js/contact.js` |
+| GET | `/api/tools` | List tools in ID order | 200, array |
+| POST | `/api/tools` | Add the name, category, kind, description and URL | 201, new tool or 400 |
+| DELETE | `/api/tools/:id` | Remove one tool by ID | 204, empty body or 404 |
+| POST | `/api/suggestions` | Validate and store all seven fields | 201, new ID or 400 |
+| GET | `/api/suggestions` | List suggestions, newest first | 200, array |
 
-The AI Tools page also uses asynchronous JSON loading (`fetch`, `async/await`) as the bonus feature.
+Both POST routes accept JSON. The server checks the fields again. It sends a short error message in JSON if a database operation fails (500) and logs the details in the terminal. The optional logo path is set by the seed. New tools use the site's S icon.
 
-## Technologies
+## Database
 
-HTML, CSS, JavaScript and JSON. No JavaScript frameworks or libraries are used.
+| Table | Fields |
+| --- | --- |
+| `tools` | `id` SERIAL PK, `name` VARCHAR(100), `category` VARCHAR(30), `kind` VARCHAR(30), `description` TEXT, `url` TEXT UNIQUE, `image` TEXT (optional), `created_at` TIMESTAMP |
+| `suggestions` | `id` SERIAL PK, `full_name` VARCHAR(100), `phone` VARCHAR(25), `email` VARCHAR(254), `tool_name` VARCHAR(100), `tool_url` TEXT, `category` VARCHAR(30), `message` TEXT, `created_at` TIMESTAMP |
 
+A suggestion can describe a tool that is missing from the catalogue. The admin reviews it before adding a separate public record. A visitor's name, phone number and email stay out of the public catalogue.
 
+## Test the project
+
+Open AI Tools and search for a tool. On Contact, try an invalid email, correct the error and submit the form. Click **Refresh** in Admin. Add the proposed tool, then reload AI Tools. Stop the server and run `npm start` again. Check that the submission and new card are still there. Delete the new card in Admin and verify the count returns to 12.
+
+[Practice and setup guide (Russian)](docs/practice-ru.md)
