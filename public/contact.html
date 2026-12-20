@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Contact — Student AI Guide
+    </title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/contact.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html"><span class="logo-mark">S</span>Student AI Guide</a>
+        <nav class="nav" id="main-menu" aria-label="Main menu">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="analytics.html">AI Tools</a></li>
+            <li><a class="nav-link active" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="page-intro">
+        <div class="container page-intro-content contact-intro-content">
+          <p class="kicker">Contact us</p>
+          <h1>Suggest a helpful AI tool</h1>
+          <p class="section-lead">Tell us what the tool does and how it can help students.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container contact-layout" id="suggest-tool">
+          <form class="contact-form" id="suggestion-form" method="post" action="/api/suggestions" novalidate>
+            <header>
+              <p class="kicker">Suggest a tool</p>
+              <h2>Tell us about the tool</h2>
+              <p class="form-hint">All fields are required. This class demo saves your suggestion in a local database for review. Please use fictional contact details.</p>
+            </header>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="full-name">Full name</label>
+                <input id="full-name" maxlength="100" name="fullName" type="text" placeholder="Your name" autocomplete="name" required minlength="2" aria-describedby="full-name-error">
+                <p class="field-error" id="full-name-error" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone number</label>
+                <input id="phone" maxlength="25" name="phone" type="tel" placeholder="+7 701 123 45 67" autocomplete="tel" pattern="(\+7|8)[ ]?\d{3}[ ]?\d{3}[ ]?\d{2}[ ]?\d{2}" required aria-describedby="phone-error">
+                <p class="field-error" id="phone-error" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="email">Email address</label>
+                <input id="email" maxlength="254" name="email" type="email" placeholder="student@example.com" autocomplete="email" required aria-describedby="email-error">
+                <p class="field-error" id="email-error" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="tool-name">AI tool name</label>
+                <input id="tool-name" maxlength="100" name="toolName" type="text" placeholder="e.g. NotebookLM" required minlength="2" aria-describedby="tool-name-error">
+                <p class="field-error" id="tool-name-error" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="tool-link">Official website</label>
+                <input id="tool-link" maxlength="2048" name="toolLink" type="url" placeholder="https://example.com" required aria-describedby="tool-link-error">
+                <p class="field-error" id="tool-link-error" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="category">Category</label>
+                <select id="category" name="category" required aria-describedby="category-error">
+                  <option value="">Choose a category</option>
+                  <option value="chat-tools">AI chat tools</option>
+                  <option value="study-tools">Study and search</option>
+                  <option value="writing-tools">Writing, presentations and design</option>
+                  <option value="coding-tools">Coding</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="field-error" id="category-error" aria-live="polite"></p>
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="message">How can this tool help students?</label>
+                <textarea id="message" name="message" placeholder="Describe how students can use this tool (10–300 characters)." required minlength="10" maxlength="300" aria-describedby="message-error message-counter"></textarea>
+                <p id="message-counter" class="character-counter">0 / 300</p>
+                <p class="field-error" id="message-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <button class="button" type="submit">Send suggestion</button>
+            <p id="form-success" class="form-success is-hidden" role="status" aria-live="polite"></p>
+            <noscript><p>Please enable JavaScript to check your suggestion.</p></noscript>
+          </form>
+        </div>
+      </section>
+      <section class="section steps-section">
+        <div class="container steps-layout">
+          <header>
+            <p class="kicker">
+              What happens next
+            </p>
+            <h2 class="section-title">
+              How a tool joins the list
+            </h2>
+          </header>
+          <ol class="steps">
+            <li>
+              <strong>We check it</strong><span>We visit the site and see how it can help with study.</span>
+            </li>
+            <li>
+              <strong>We describe it</strong><span>We write a short note and choose a category.</span>
+            </li>
+            <li>
+              <strong>We add the link</strong><span>We add it to the list so other students can find it.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-columns">
+        <section class="footer-column">
+          <h2>Student AI Guide</h2>
+          <p>Helpful AI tools for study and projects.</p>
+          <p class="copyright">© 2026 Student AI Guide · Class project</p>
+        </section>
+        <nav class="footer-column" aria-label="Site pages">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="analytics.html">AI Tools</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <section class="footer-column">
+          <h2>Contact</h2>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/77054335135" target="_blank" rel="noopener">WhatsApp · 8 705 433 51 35</a></li>
+          </ul>
+        </section>
+        <nav class="footer-column" aria-label="Social media">
+          <h2>Social media</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

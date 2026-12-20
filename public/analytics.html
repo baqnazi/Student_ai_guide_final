@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools — Student AI Guide</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/common.js" defer></script>
+    <script src="js/analytics.js" defer></script>
+  </head>
+
+  <body>
+
+    <header class="header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html"><span class="logo-mark">S</span>Student AI Guide</a>
+        <nav class="nav" id="main-menu" aria-label="Main menu">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link active" href="analytics.html">AI Tools</a></li>
+            <li><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="page-intro tools-intro">
+        <div class="container tools-intro-layout">
+          <header class="tools-intro-copy">
+            <p class="kicker">AI tools directory</p>
+            <h1>Choose a tool for your task</h1>
+            <p class="section-lead">Browse tools by task. Each link opens the tool’s website.</p>
+          </header>
+          <aside class="tools-intro-note">
+            <strong id="tool-total">AI tools</strong>
+            <span>for study, writing, presentations, coding and design</span>
+          </aside>
+          <p class="tools-intro-summary">Links to official websites</p>
+        </div>
+      </section>
+
+      <section class="section" id="tools">
+        <div class="container">
+          <header class="section-heading">
+            <p class="kicker">
+              AI tools
+            </p>
+            <h2 class="section-title">
+              Browse by task
+            </h2>
+            <p class="section-lead">
+              Each card links to the tool’s website. Free features may change over time.
+            </p>
+          </header>
+
+          <div class="tools-controls">
+            <div class="tools-control">
+              <label for="tool-search">Search AI tools</label>
+              <input type="search" id="tool-search" placeholder="e.g. ChatGPT, writing, coding" disabled>
+            </div>
+            <div class="tools-control sort-control">
+              <label for="tool-sort">Sort within each category</label>
+              <select id="tool-sort" disabled>
+                <option value="default">Original order</option>
+                <option value="az">Name: A–Z</option>
+                <option value="za">Name: Z–A</option>
+              </select>
+            </div>
+          </div>
+          <p id="tools-status" class="tools-status" role="status" aria-live="polite">Loading…</p>
+          <button id="retry-tools" class="button is-hidden" type="button">Try again</button>
+          <noscript>Please enable JavaScript to browse the AI tools.</noscript>
+
+          <section class="tool-group is-hidden" id="chat-tools">
+            <h3 class="group-title">
+              AI chat tools
+            </h3>
+            <ul class="card-list"></ul>
+          </section>
+          <section class="tool-group is-hidden" id="study-tools">
+            <h3 class="group-title">
+              Study and search
+            </h3>
+            <ul class="card-list"></ul>
+          </section>
+          <section class="tool-group is-hidden" id="writing-tools">
+            <h3 class="group-title">
+              Writing, presentations and design
+            </h3>
+            <ul class="card-list"></ul>
+          </section>
+          <section class="tool-group is-hidden" id="coding-tools">
+            <h3 class="group-title">
+              Coding
+            </h3>
+            <ul class="card-list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="tools-reminder">
+        <div class="container reminder-layout">
+          <h2>Use AI to support your learning</h2>
+          <p>Use AI to learn and plan. Check the answer, then do your own thinking.</p>
+          <a class="text-link" href="index.html#student-data">See student survey data</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-columns">
+        <section class="footer-column">
+          <h2>Student AI Guide</h2>
+          <p>Helpful AI tools for study and projects.</p>
+          <p class="copyright">© 2026 Student AI Guide · Class project</p>
+        </section>
+        <nav class="footer-column" aria-label="Site pages">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="analytics.html">AI Tools</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <section class="footer-column">
+          <h2>Contact</h2>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/77054335135" target="_blank" rel="noopener">WhatsApp · 8 705 433 51 35</a></li>
+          </ul>
+        </section>
+        <nav class="footer-column" aria-label="Social media">
+          <h2>Social media</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
