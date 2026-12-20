@@ -31,7 +31,7 @@ The catalogue now counts tools from the database. Adobe Firefly is in the design
 
 If port 3000 is already in use, stop the other local server or use `PORT=3001 npm start` on macOS/Linux (`$env:PORT=3001; npm start` in PowerShell) and open the matching port.
 
-This classroom demo runs on the local computer and has no admin login. Use fictional contact details. Keep `.env` and `node_modules/` out of Git. The final website is served from `public/` by Express. The earlier static website is preserved in the `pages-static` branch for GitHub Pages.
+This classroom demo runs on the local computer and has no admin login. Use fictional contact details. Keep `.env` and `node_modules/` out of Git. Express serves the HTML pages in `public/html/` and the JavaScript, CSS and images in `public/`. The original page URLs remain available. The admin page is assembled from `public/html/admin.html` and the two sections in `public/html/partials/`. The earlier static website is preserved in the `pages-static` branch for GitHub Pages.
 
 ## API
 

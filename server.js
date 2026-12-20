@@ -1,10 +1,27 @@
 require("dotenv").config({ quiet: true });
 const express = require("express");
+const { readFile } = require("node:fs/promises");
+const path = require("node:path");
 const toolsRouter = require("./routes/tools");
 const suggestionsRouter = require("./routes/suggestions");
 const app = express();
+const htmlDirectory = path.join(__dirname, "public", "html");
 
 app.use(express.json());
+// Combine the two static admin sections before sending the complete page.
+app.get(["/admin.html", "/html/admin.html"], async (req, res) => {
+  const [page, suggestions, tools] = await Promise.all([
+    readFile(path.join(htmlDirectory, "admin.html"), "utf8"),
+    readFile(path.join(htmlDirectory, "partials", "admin-suggestions.html"), "utf8"),
+    readFile(path.join(htmlDirectory, "partials", "admin-tools.html"), "utf8")
+  ]);
+  const html = page
+    .replace("        <!-- admin-suggestions -->\n", () => suggestions)
+    .replace("        <!-- admin-tools -->\n", () => tools);
+  res.type("html").send(html);
+});
+
+app.use(express.static(htmlDirectory));
 app.use(express.static("public"));
 app.use("/api", (req, res, next) => {
   res.set("Cache-Control", "no-store");
