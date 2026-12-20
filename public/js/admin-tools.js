@@ -1,51 +1,20 @@
-const suggestionList = document.querySelector("#suggestions");
-const suggestionStatus = document.querySelector("#suggestion-status");
 const toolList = document.querySelector("#manage-list");
 const toolStatus = document.querySelector("#tool-status");
 const addForm = document.querySelector("#add-tool");
 const addStatus = document.querySelector("#add-status");
 
 // Use plain text for values submitted by visitors.
-function makeText(tag, text) {
+export function makeText(tag, text) {
   const element = document.createElement(tag);
   element.textContent = text;
   return element;
 }
 
-function categoryName(value) {
+export function categoryName(value) {
   for (const option of addForm.elements.category.options) {
     if (option.value === value) return option.textContent;
   }
   return "Other";
-}
-
-async function loadSuggestions() {
-  suggestionStatus.textContent = "Loading…";
-  try {
-    const response = await fetch("/api/suggestions");
-    const suggestions = await response.json();
-    if (!response.ok) {
-      suggestionStatus.textContent = suggestions.error;
-      return;
-    }
-    suggestionList.textContent = "";
-    suggestionStatus.textContent = suggestions.length === 0
-      ? "No suggestions yet. Submit the Contact form, then click Refresh."
-      : "Latest suggestions first";
-    for (const item of suggestions) {
-      const row = document.createElement("li");
-      const title = makeText("h3", `#${item.id} · ${item.tool_name}`);
-      const category = makeText("span", categoryName(item.category));
-      category.classList.add("tool-kind");
-      row.append(title, category, makeText("p", item.message), makeText("p", item.tool_url));
-      const person = makeText("small", `${item.full_name} · ${item.email} · ${item.phone}`);
-      const date = makeText("small", new Date(item.created_at).toLocaleString("en-GB"));
-      row.append(person, date);
-      suggestionList.append(row);
-    }
-  } catch {
-    suggestionStatus.textContent = "Could not load suggestions. Check the server and click Refresh.";
-  }
 }
 
 async function loadTools() {
@@ -125,10 +94,5 @@ addForm.addEventListener("submit", async (event) => {
   }
 });
 
-function refreshLists() {
-  loadSuggestions();
-  loadTools();
-}
-
-document.querySelector("#refresh").addEventListener("click", refreshLists);
-refreshLists();
+document.querySelector("#refresh").addEventListener("click", loadTools);
+loadTools();

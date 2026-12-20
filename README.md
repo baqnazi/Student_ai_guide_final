@@ -45,7 +45,7 @@ This classroom demo runs on the local computer and has no admin login. Use ficti
 | POST | `/api/suggestions` | Validate and store all seven fields | 201, new ID or 400 |
 | GET | `/api/suggestions` | List suggestions, newest first | 200, array |
 
-Both POST routes accept JSON. The server checks the fields again. It sends a short error message in JSON if a database operation fails (500) and logs the details in the terminal. The optional logo path is set by the seed. New tools use the site's S icon.
+Both POST routes accept JSON. The server checks the fields again. It sends a short error message in JSON if a database operation fails (500) and logs the details in the terminal. The optional logo path is set by the seed. New tools use the site's S icon. On the admin page, `public/js/admin-tools.js` manages the catalogue and `public/js/admin-suggestions.js` lists visitor suggestions. Both modules respond to the Refresh button.
 
 ## Database
 
