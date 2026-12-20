@@ -4,13 +4,13 @@ Student AI Guide helps students choose a tool for a specific task, such as check
 
 ## Team
 
-| Team member | Midterm 2 work | Planned final responsibilities |
+| Team member | Midterm 2 work | Final defense responsibilities |
 | --- | --- | --- |
 | Baikadam Baidarkhan | Mobile menu and saved theme | Express setup, PostgreSQL connection, schema and seed |
 | Bakytbek Nazerke | Cards, search and sorting | Tool routes, catalogue and add/delete controls |
 | Anuarbekov Iliyas | Form checks and counter | Suggestion routes, saving the form and reviewing submissions |
 
-The Midterm 2 contributions above are confirmed. Final responsibilities are the agreed plan and will be updated to reflect reviewed commits before submission.
+The Midterm 2 contributions above are confirmed. The final project is uploaded as one integrated version by the repository maintainer. The final responsibilities identify the code areas each team member prepares to explain during the defense.
 
 ## Fixes
 

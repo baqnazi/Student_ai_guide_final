@@ -1,0 +1,11 @@
+# Preserve the original static GitHub Pages website.
+# The Express application is served locally from public/.
+exclude:
+  - public
+  - database
+  - docs
+  - server.js
+  - db.js
+  - package.json
+  - package-lock.json
+  - node_modules
