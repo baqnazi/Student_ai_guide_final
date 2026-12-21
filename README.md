@@ -4,13 +4,13 @@ Student AI Guide helps students choose a tool for a specific task, such as check
 
 ## Team
 
-| Team member | Midterm 2 work | Final defense responsibilities |
-| --- | --- | --- |
-| Baikadam Baidarkhan | Mobile menu and saved theme | Express setup, PostgreSQL connection, schema and seed |
-| Bakytbek Nazerke | Cards, search and sorting | Tool routes, catalogue and add/delete controls |
-| Anuarbekov Iliyas | Form checks and counter | Suggestion routes, saving the form and reviewing submissions |
+| Team member | Midterm 2 work | Final project responsibilities | Files |
+| --- | --- | --- | --- |
+| Baikadam Baidarkhan | Mobile menu and saved theme | Express setup and startup, PostgreSQL connection, database schema and seed, project configuration and dependencies | `server.js` (setup and startup), `db.js`, `database/schema.sql`, `database/seed.sql`, `package.json`, `package-lock.json`, `.env.example`, `.gitignore`, `public/js/common.js` |
+| Bakytbek Nazerke | Cards, search and sorting | AI Tools catalogue, tool logos, admin tool management, three tools API routes | `public/html/analytics.html`, `public/js/analytics.js`, `public/js/admin-tools.js`, `public/images/` (tool logos), `server.js` (GET, POST and DELETE tools routes) |
+| Anuarbekov Iliyas | Form checks and counter | Contact form, admin page structure, suggestion list, two suggestions API routes | `public/html/contact.html`, `public/js/contact.js`, `public/html/admin.html`, `public/js/admin-suggestions.js`, `server.js` (POST and GET suggestions routes) |
 
-The Midterm 2 contributions above are confirmed. The final project is uploaded as one integrated version by the repository maintainer. The final responsibilities identify the code areas each team member prepares to explain during the defense.
+Bakytbek Nazerke and Anuarbekov Iliyas worked together on the five API routes in `server.js`. Nazerke was responsible for the three tools routes and Iliyas for the two suggestions routes. Baikadam Baidarkhan was responsible for the server setup and startup. The final project is uploaded as one integrated version by the repository maintainer.
 
 ## Fixes
 
@@ -35,7 +35,7 @@ This classroom demo runs on the local computer and has no admin login. Use ficti
 
 ## API
 
-`server.js` starts Express and handles shared errors. `routes/tools.js` defines the three catalogue routes, `routes/suggestions.js` defines the two suggestion routes, and `routes/validation.js` holds their shared validation functions.
+`server.js` contains the Express setup, shared validation functions, all five API routes, shared error handling and server startup. Comments mark the tools and suggestions sections.
 
 | Method | Route | Action | HTTP response |
 | --- | --- | --- | --- |
